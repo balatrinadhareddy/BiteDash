@@ -1,0 +1,22 @@
+# Compiled Java bytecode & runtime config
+webapp/WEB-INF/classes/
+*.class
+*.war
+
+# Local secrets / database credentials
+resources/db.properties
+
+# Logs & temporary files
+*.log
+*.tmp
+
+# IDE & OS metadata
+.idea/
+.vscode/
+.settings/
+.project
+.classpath
+.DS_Store
+Thumbs.db
+resources/db.properties
+webapp/WEB-INF/classes/db.properties

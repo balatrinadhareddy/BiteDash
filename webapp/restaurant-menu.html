@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurant Menu — BiteDash</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/menu.css" />
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <main>
+    <section class="rest-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <a href="restaurants.html">Restaurants</a>
+          <span>/</span>
+          <span id="crumb-rest-name">Menu</span>
+        </nav>
+        <div id="rest-hero-mount"></div>
+      </div>
+    </section>
+
+    <section class="container menu-layout">
+      <aside class="category-sidebar">
+        <h3>Menu Categories</h3>
+        <div class="cat-nav-list" id="cat-nav-list"></div>
+      </aside>
+
+      <div>
+        <div class="menu-controls">
+          <div class="input-with-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="menu-search" class="form-input" placeholder="Search dishes in this menu..." />
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+            <select id="menu-sort" class="form-select" style="width:auto;min-width:185px;" aria-label="Sort food items by price">
+              <option value="default">Sort: Recommended</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+              <option value="rating">Highest Rated</option>
+              <option value="name">Name: A to Z</option>
+            </select>
+            <label class="toggle">
+              <input type="checkbox" id="veg-only-toggle" />
+              <span class="toggle-track"></span>
+              <span>Veg Only</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="menu-sections-mount"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="floating-cart-bar" id="floating-cart-bar" role="status">
+    <div>
+      <strong id="float-cart-summary">0 items · ₹0</strong>
+      <small>Extra savings & coupons available in cart</small>
+    </div>
+    <a href="cart.html" class="btn-view-cart">View Cart →</a>
+  </div>
+
+  <div id="footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/restaurant-menu.js"></script>
+</body>
+</html>

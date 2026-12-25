@@ -1,0 +1,5 @@
+# Copy this file to db.properties and update with your local MySQL credentials.
+db.driver=com.mysql.cj.jdbc.Driver
+db.url=jdbc:mysql://localhost:3306/online_food_ordering?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata&characterEncoding=UTF-8
+db.username=root
+db.password=CHANGE_ME

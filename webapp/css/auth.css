@@ -1,0 +1,245 @@
+/* ==========================================================================
+   BiteDash Authentication Pages (auth.css)
+   Clean split-screen Login & Registration layout
+   ========================================================================== */
+
+.auth-page {
+  min-height: calc(100vh - var(--navbar-height));
+  display: grid;
+  grid-template-columns: 1fr;
+  background: var(--bg-subtle);
+}
+
+@media (min-width: 960px) {
+  .auth-page {
+    grid-template-columns: 1.05fr 1fr;
+  }
+}
+
+.auth-visual {
+  display: none;
+  position: relative;
+  overflow: hidden;
+  background: #18181b;
+}
+
+@media (min-width: 960px) {
+  .auth-visual {
+    display: flex;
+    align-items: flex-end;
+    padding: 48px;
+  }
+}
+
+.auth-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+}
+
+.auth-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(24, 24, 27, 0.15) 0%, rgba(24, 24, 27, 0.88) 100%);
+}
+
+.auth-visual-content {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  max-width: 460px;
+}
+
+.auth-visual-content .badge {
+  background: rgba(255, 90, 31, 0.92);
+  color: #fff;
+  margin-bottom: 14px;
+}
+
+.auth-visual-content h2 {
+  color: #fff;
+  font-size: 2.1rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.auth-visual-content p {
+  color: #e4e4e7;
+  font-size: var(--text-sm);
+  line-height: 1.65;
+}
+
+.auth-form-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 20px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  box-shadow: var(--shadow-md);
+}
+
+.auth-card-header {
+  margin-bottom: 24px;
+}
+
+.auth-card-header h1 {
+  font-size: 1.7rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.auth-card-header p {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.demo-creds-box {
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-warm);
+  border: 1px dashed #ffbca0;
+  font-size: var(--text-xs);
+}
+
+.demo-creds-box strong {
+  display: block;
+  color: var(--primary);
+  margin-bottom: 8px;
+  font-size: var(--text-xs);
+}
+
+.demo-creds-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap .form-input {
+  padding-right: 44px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-full);
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+}
+
+.password-toggle:hover {
+  background: var(--bg-muted);
+  color: var(--text);
+}
+
+.pw-strength {
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: var(--bg-muted);
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.pw-strength-bar {
+  height: 100%;
+  width: 0;
+  transition: width var(--transition), background var(--transition);
+}
+
+.auth-footer-link {
+  text-align: center;
+  margin-top: 22px;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.auth-footer-link a {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.auth-footer-link a:hover {
+  text-decoration: underline;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: var(--text-xs);
+  margin-bottom: 18px;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.checkbox-label input {
+  accent-color: var(--primary);
+  width: 15px;
+  height: 15px;
+}
+
+/* Inline Server Error / Success Alert Banner */
+.alert-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  margin-bottom: 16px;
+  line-height: 1.45;
+  border: 1px solid transparent;
+}
+
+.alert-banner.error {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: #fecaca;
+}
+
+.alert-banner.success {
+  background: var(--success-soft);
+  color: var(--success);
+  border-color: #bbf7d0;
+}
+
+.alert-banner.info {
+  background: var(--warning-soft);
+  color: #92400e;
+  border-color: #fde68a;
+}
+
+.pw-hint {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-top: 2px;
+}

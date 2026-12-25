@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — BiteDash</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <main class="auth-page">
+    <section class="auth-visual">
+      <img src="assets/images/foods/pizza.jpg" alt="Wood-fired Neapolitan Margherita pizza" onerror="Utils.fallbackImageHandler(this)" />
+      <div class="auth-visual-content">
+        <span class="badge">WELCOME50 · 50% OFF</span>
+        <h2>Join BiteDash and taste the best of your city.</h2>
+        <p>Sign up in under a minute to get 50% off your first order (up to ₹120), live order tracking, and instant checkout.</p>
+      </div>
+    </section>
+
+    <section class="auth-form-side">
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <h1>Create your account</h1>
+          <p>Start ordering from 45+ top-rated kitchens near you.</p>
+        </div>
+
+        <div id="register-alert" class="alert-banner hidden" role="alert"></div>
+
+        <form id="register-form" method="post" action="api/auth/register" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="reg-name">Full Name</label>
+            <input type="text" id="reg-name" class="form-input" placeholder="e.g. Ananya Verma" autocomplete="name" required />
+            <span class="form-error" id="reg-name-err"></span>
+          </div>
+
+          <div class="form-row cols-2">
+            <div class="form-group">
+              <label class="form-label" for="reg-email">Email Address</label>
+              <input type="email" id="reg-email" class="form-input" placeholder="ananya@example.com" autocomplete="email" required />
+              <span class="form-error" id="reg-email-err"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-phone">Mobile Number</label>
+              <input type="tel" id="reg-phone" class="form-input" placeholder="9876543210" maxlength="10" required />
+              <span class="form-error" id="reg-phone-err"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-password">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="reg-password" class="form-input" placeholder="Min. 8 characters" autocomplete="new-password" required />
+              <button type="button" class="password-toggle" id="toggle-reg-pw" aria-label="Toggle password">👁</button>
+            </div>
+            <div class="pw-strength"><div class="pw-strength-bar" id="pw-strength-bar"></div></div>
+            <span class="pw-hint">Use 8+ chars with uppercase, lowercase, number & symbol.</span>
+            <span class="form-error" id="reg-password-err"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-confirm">Confirm Password</label>
+            <input type="password" id="reg-confirm" class="form-input" placeholder="Re-enter your password" autocomplete="new-password" required />
+            <span class="form-error" id="reg-confirm-err"></span>
+          </div>
+
+          <div class="checkbox-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="reg-terms" />
+              <span>I agree to the Terms of Service & Privacy Policy</span>
+            </label>
+          </div>
+          <span class="form-error" id="reg-general-err" style="display:block;margin-bottom:10px;"></span>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-full">Create Account</button>
+        </form>
+
+        <p class="auth-footer-link">
+          Already have an account? <a href="login.html">Login here</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/register.js"></script>
+</body>
+</html>

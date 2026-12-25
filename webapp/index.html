@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BiteDash — Delicious Food Delivered To Your Doorstep</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/home.css" />
+</head>
+<body>
+  <div id="navbar-mount"></div>
+
+  <main>
+    <!-- Hero Section with full-bleed food background image -->
+    <section class="hero" aria-label="Welcome banner">
+      <img
+        src="assets/images/ui/hero-spread.jpg"
+        alt="Fresh spread of wood-fired pizza, curry with naan, sushi rolls, and gourmet burger"
+        class="hero-bg"
+        onerror="Utils.fallbackImageHandler(this)"
+      />
+      <div class="hero-overlay"></div>
+
+      <div class="container hero-inner">
+        <div>
+          <span class="hero-pill">
+            <span style="width:8px;height:8px;border-radius:50%;background:#ff7a45;"></span>
+            Free delivery on your first order above ₹149 · Code FREEDEL
+          </span>
+
+          <h1 class="hero-title">
+            Delicious Food <span>Delivered To Your Doorstep</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Explore top-rated restaurants, fresh pizzas, smoky biryanis, gourmet burgers, Chinese woks, and decadent desserts delivered piping hot in under 30 minutes.
+          </p>
+
+          <form class="hero-search-box" id="hero-search-form" role="search">
+            <div class="hero-search-field">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input
+                type="text"
+                id="hero-search-input"
+                placeholder="Search restaurants or food items (e.g. Pizza, Biryani, Dosa)..."
+                aria-label="Search restaurants and food items"
+                autocomplete="off"
+              />
+              <button type="button" class="search-clear-btn hidden" id="hero-search-clear" aria-label="Clear search">✕</button>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg">Search Food</button>
+          </form>
+
+          <div class="hero-search-tags" id="hero-quick-tags">
+            <span>Popular:</span>
+            <button type="button" class="hero-tag" data-quick-category="Pizza">Pizza</button>
+            <button type="button" class="hero-tag" data-quick-category="Burgers">Burgers</button>
+            <button type="button" class="hero-tag" data-quick-category="Biryani">Biryani</button>
+            <button type="button" class="hero-tag" data-quick-category="Chinese">Chinese</button>
+            <button type="button" class="hero-tag" data-quick-category="Desserts">Desserts</button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>45+</strong>
+              <span>Partner Restaurants</span>
+            </div>
+            <div class="hero-stat">
+              <strong>24 mins</strong>
+              <span>Avg. Delivery Time</span>
+            </div>
+            <div class="hero-stat">
+              <strong>4.7 ★</strong>
+              <span>Verified Rating</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-highlights" aria-hidden="true">
+          <div class="hero-float-card">
+            <div class="hero-float-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <strong>Live Order Tracking</strong>
+              <small>Kitchen to door in 24 mins</small>
+            </div>
+          </div>
+          <div class="hero-float-card">
+            <div class="hero-float-icon green">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <strong>Hygiene Verified</strong>
+              <small>12,400+ happy diners this week</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Food Categories (Interactive Filter) -->
+    <section class="section section-subtle" id="categories-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Browse by Category</span>
+            <h2 class="section-title">Popular Food Categories</h2>
+            <p class="section-subtitle">Click a category to filter restaurants and dishes right on this page.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="show-all-categories-btn">Show All Categories</button>
+        </div>
+        <div class="cuisine-row" id="cuisine-grid"></div>
+      </div>
+    </section>
+
+    <!-- Featured Restaurants Section (Live Filtered) -->
+    <section class="section" id="featured-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Top Picks Near You</span>
+            <h2 class="section-title">Featured Restaurants</h2>
+            <p class="section-subtitle">Handpicked kitchens loved for taste, ratings, and fast delivery.</p>
+          </div>
+          <a href="restaurants.html" class="section-link">Explore All Restaurants →</a>
+        </div>
+
+        <div class="active-filter-bar hidden" id="active-filter-bar">
+          <span id="active-filter-text">Showing all results</span>
+          <button type="button" class="btn btn-outline btn-sm" id="clear-home-filters-btn">Clear Filter</button>
+        </div>
+
+        <div class="restaurant-grid" id="featured-restaurants"></div>
+      </div>
+    </section>
+
+    <!-- Popular Food Items Section (Live Filtered) -->
+    <section class="section section-warm" id="popular-dishes-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Crowd Favorites</span>
+            <h2 class="section-title">Popular Food Items</h2>
+            <p class="section-subtitle">Freshly prepared bestsellers ready to add straight to your cart.</p>
+          </div>
+          <a href="restaurants.html" class="section-link">Browse Full Menus →</a>
+        </div>
+        <div class="popular-grid" id="popular-dishes"></div>
+      </div>
+    </section>
+
+    <!-- Special Offers & Discounts Section -->
+    <section class="section" id="offers-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Exclusive Deals</span>
+            <h2 class="section-title">Special Offers & Discounts</h2>
+            <p class="section-subtitle">Tap any coupon code below to copy and save at checkout.</p>
+          </div>
+          <a href="restaurants.html?filter=offers" class="section-link">View Offer Restaurants →</a>
+        </div>
+        <div class="offer-grid">
+          <div class="offer-banner orange">
+            <div>
+              <small>New User Special</small>
+              <h3>50% OFF up to ₹120</h3>
+              <p>Valid on your first order above ₹199 across all restaurants</p>
+            </div>
+            <button type="button" class="coupon-pill" data-copy="WELCOME50">WELCOME50 · Tap to Copy</button>
+          </div>
+          <div class="offer-banner dark">
+            <div>
+              <small>Weekend Feast</small>
+              <h3>Flat ₹100 Instant Off</h3>
+              <p>Save big on family biryanis, pizzas, and combo meals above ₹399</p>
+            </div>
+            <button type="button" class="coupon-pill" data-copy="FLAT100">FLAT100 · Tap to Copy</button>
+          </div>
+          <div class="offer-banner amber">
+            <div>
+              <small>Zero Delivery Charge</small>
+              <h3>Free Doorstep Delivery</h3>
+              <p>Enjoy ₹0 delivery fee on every order above ₹149</p>
+            </div>
+            <button type="button" class="coupon-pill" data-copy="FREEDEL">FREEDEL · Tap to Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Testimonials Section -->
+    <section class="section section-subtle" id="testimonials-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Customer Love</span>
+            <h2 class="section-title">What Our Diners Say</h2>
+            <p class="section-subtitle">Real reviews from hungry customers ordering with BiteDash every day.</p>
+          </div>
+          <span class="rating-pill" style="font-size:var(--text-sm);padding:6px 12px;">★ 4.7 / 5 Avg Rating</span>
+        </div>
+        <div class="testimonials-grid" id="testimonials-grid"></div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-strip">
+          <div>
+            <h2>Ready to order your next favorite meal?</h2>
+            <p>Create your free BiteDash account to unlock saved addresses, instant reorders, and exclusive discounts.</p>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="restaurants.html" class="btn btn-primary btn-lg">Browse Restaurants</a>
+            <a href="register.html" class="btn btn-outline btn-lg" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.38);">Create Account</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-mount"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — BiteDash</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <div class="admin-backdrop" id="admin-backdrop"></div>
+
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <a href="../index.html" class="brand">
+        <span class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+        </span>
+        <span>Bite<em>Dash</em></span>
+      </a>
+
+      <div class="admin-nav-group">
+        <span class="admin-nav-label">Management</span>
+        <button type="button" class="admin-nav-btn active" data-section="overview">📊 Overview</button>
+        <button type="button" class="admin-nav-btn" data-section="orders">🧾 Orders</button>
+        <button type="button" class="admin-nav-btn" data-section="restaurants">🏪 Restaurants</button>
+        <button type="button" class="admin-nav-btn" data-section="menu">🍽 Menu Items</button>
+        <button type="button" class="admin-nav-btn" data-section="customers">👥 Customers</button>
+
+        <span class="admin-nav-label" style="margin-top:16px;">Storefront</span>
+        <a href="../index.html" class="admin-nav-btn">🏠 View Website</a>
+        <a href="../restaurants.html" class="admin-nav-btn">🔎 Browse Menu</a>
+      </div>
+
+      <button type="button" class="btn btn-outline btn-full" id="admin-logout-btn" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.14);color:#fff;">
+        Sign Out
+      </button>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar-left">
+          <button type="button" class="admin-menu-btn" id="admin-menu-btn" aria-label="Toggle sidebar">☰</button>
+          <h1 id="admin-page-title">Dashboard Overview</h1>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="badge badge-orange" id="admin-role-badge">ADMIN</span>
+          <a href="../profile.html" class="user-pill" style="padding-right:12px;">
+            <span class="user-avatar" id="admin-avatar">PN</span>
+            <span id="admin-name" style="display:inline;">Priya Nair</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="admin-content" id="admin-content"></main>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/pages/admin/dashboard.js"></script>
+</body>
+</html>
