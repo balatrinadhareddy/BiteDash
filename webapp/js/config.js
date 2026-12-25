@@ -1,19 +1,19 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    BiteDash Configuration (config.js)
-   Centralized constants — easily switched from Demo localStorage mode
+   Centralized constants â€” easily switched from Demo localStorage mode
    to live Apache Tomcat Java Servlet API mode when backend is wired.
    ========================================================================== */
 
 const APP_CONFIG = {
   brandName: "BiteDash",
-  currency: "₹",
+  currency: "â‚¹",
   taxRate: 0.05,            // 5% GST
   deliveryFee: 39,
   freeDeliveryAbove: 499,
   packagingFee: 15,
   // "auto" uses live Java Servlets on HTTP/HTTPS (Tomcat) and local demo mode on file://
   dataMode: "auto",
-  apiBaseUrl: "/OnlineFoodOrderingSystem/api",
+  apiBaseUrl: "/api",
   defaultLocation: "Indiranagar, Bengaluru",
   savedLocations: [
     "Indiranagar, Bengaluru",
@@ -34,3 +34,4 @@ const APP_CONFIG = {
     coupon: "bitedash_applied_coupon"
   }
 };
+
